@@ -42,7 +42,7 @@ zsh: `aerOS%`
 * This file contains all packages that will be installed in the archiso
 ### `pacman.conf` (in archlive)
 * The `pacman.conf` contains the pacman config when generating the ISo, so it will not be used inside the system.
-### `pacman.con` (in `archlive/airootfs/etc`) 
+### `pacman.conf` (in `archlive/airootfs/etc`) 
 * The `pacman.conf` inside the etc inside the airrootfs folder is the pacman config that will be used inside the system.
 ### `.zlogin` (in `archlive/airrootfs/root`) 
 * This is a script file where you can add commands that will execute at login, Note: This file is hidden.
