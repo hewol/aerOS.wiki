@@ -191,8 +191,8 @@ Note: If these files exist, they must contain the root user and group.
 For example, to add a user archie. Add them to archlive/airootfs/etc/passwd following the [passwd(5)](https://man.archlinux.org/man/passwd.5) syntax:
 
 archlive/airootfs/etc/passwd
-root:x:0:0:root:/root:/usr/bin/zsh
-archie:x:1000:1000::/home/archie:/usr/bin/zsh
+`root:x:0:0:root:/root:/usr/bin/zsh`
+`archie:x:1000:1000::/home/archie:/usr/bin/zsh`
 Generate a password hash with openssl passwd -6 and add it to archlive/airootfs/etc/shadow following the syntax of [shadow(5)](https://man.archlinux.org/man/shadow.5). For example:
 
 archlive/airootfs/etc/shadow
@@ -201,11 +201,11 @@ archie:$6$randomsalt$cij4/pJREFQV/NgAgh9YyBIoCRRNq2jp5l8lbnE5aLggJnzIRmNVlogAg8N
 Add the user's group and the groups which they will part of to archlive/airootfs/etc/group according to [group(5)](https://man.archlinux.org/man/group.5). For example:
 
 archlive/airootfs/etc/group
-root:x:0:root
-adm:x:4:archie
-wheel:x:10:archie
-uucp:x:14:archie
-archie:x:1000:
+`root:x:0:root`
+`adm:x:4:archie`
+`wheel:x:10:archie`
+`uucp:x:14:archie`
+`archie:x:1000:`
 Create the appropriate archlive/airootfs/etc/gshadow according to [gshadow(5)](https://man.archlinux.org/man/gshadow.5):
 
 archlive/airootfs/etc/gshadow
