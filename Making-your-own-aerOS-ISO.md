@@ -45,7 +45,7 @@ zsh: `aerOS%`
 * `pacman.conf` (in `archlive/airootfs/etc`) *
 * The `pacman.conf` inside the etc inside the airrootfs folder is the pacman config that will be used inside the system.
 * `.zlogin` (in `archlive/airrootfs/root`) *
-* This is a script file where you can add commands that will execute at login, Note: This file is hidden.
+* This is a script file where you can add commands that will execute at login, *Note: This file is hidden.*
 
 # Simple Customization
 
@@ -59,7 +59,7 @@ Now we move to heavy customization! (For advanced users, If you are not a advanc
 
 # Heavy Customization
 
-`(NOTE: This part are copied from the ArchWiki)`
+*(NOTE: This part are copied from the ArchWiki)*
 
 ### Profile structure
 * An archiso profile contains configuration that defines the resulting ISO image. The profile structure is documented in `/usr/share/doc/archiso/README.profile.rst`[[1]](https://gitlab.archlinux.org/archlinux/archiso/-/blob/master/docs/README.profile.rst).
@@ -76,9 +76,9 @@ Now we move to heavy customization! (For advanced users, If you are not a advanc
 SigLevel = Optional TrustAll
 Server = file:///path/to/customrepo
 ```
-`Note:`
-`The ordering within `pacman.conf` matters. To give top priority to your custom repository, place it above the other repository entries.`
-`This `pacman.conf` is only used for building the image. It will not be used in the live environment. To do this, see `[#Adding repositories to the image](https://wiki.archlinux.org/title/archiso#Adding_repositories_to_the_image)`.`
+*Note:*
+*The ordering within `pacman.conf` matters. To give top priority to your custom repository, place it above the other repository entries.*
+*This `pacman.conf` is only used for building the image. It will not be used in the live environment. To do this, see [#Adding repositories to the image](https://wiki.archlinux.org/title/archiso#Adding_repositories_to_the_image).*
 
 ### Packages from multilib
 * To install packages from the [multilib](https://wiki.archlinux.org/title/Multilib) repository, simply uncomment that repository in `pacman.conf`.
@@ -92,9 +92,9 @@ Server = file:///path/to/customrepo
 
 * Similarly, some care is required for special configuration files that reside somewhere down the hierarchy. Missing parts of the directory structure can be simply created with [mkdir(1)](https://man.archlinux.org/man/mkdir.1).
 
-`Tip: To add a file to the install user's home directory, place it in `archlive/airootfs/root/`. To add a file to all other users home directories, place it in `archlive/airootfs/etc/skel/`.`
-`Note: Custom files that conflict with those provided by packages will be overwritten unless a package specifies them as `[backup files](https://wiki.archlinux.org/title/Pacman/Pacnew_and_Pacsave#Package_backup_files)`.`
-`By default,` [permissions](https://wiki.archlinux.org/title/Permissions) `will be 644 for files and 755 for directories. All of them will be owned by the root user. To set different permissions or ownership for specific files and/or folders, use the file_permissions associative array in profiledef.sh. See` [README.profile.rst](https://gitlab.archlinux.org/archlinux/archiso/-/blob/master/docs/README.profile.rst) `for details.`
+*Tip: To add a file to the install user's home directory, place it in `archlive/airootfs/root/`. To add a file to all other users home directories, place it in `archlive/airootfs/etc/skel/`.*
+*Note: Custom files that conflict with those provided by packages will be overwritten unless a package specifies them as [backup files](https://wiki.archlinux.org/title/Pacman/Pacnew_and_Pacsave#Package_backup_files).*
+*By default, [permissions](https://wiki.archlinux.org/title/Permissions) will be 644 for files and 755 for directories. All of them will be owned by the root user. To set different permissions or ownership for specific files and/or folders, use the file_permissions associative array in profiledef.sh. See [README.profile.rst](https://gitlab.archlinux.org/archlinux/archiso/-/blob/master/docs/README.profile.rst) for details.*
 
 ### Adding repositories to the image
 * To add a repository that can be used in the live environment, create a [suitably modified](https://wiki.archlinux.org/title/Pacman#Repositories_and_mirrors) `pacman.conf` and place it in `archlive/airootfs/etc/`.
@@ -154,9 +154,9 @@ Finally create [boot loader configuration](https://wiki.archlinux.org/title/arch
 ### Boot loader
 Archiso supports [syslinux](https://wiki.archlinux.org/title/Syslinux) for BIOS booting and [GRUB](https://wiki.archlinux.org/title/GRUB) or [systemd-boot](https://wiki.archlinux.org/title/Systemd-boot) for UEFI booting. Refer to the articles of the boot loaders for information on their configuration syntax.
 
-`Tip:`
-`The releng profile by default builds into an ISO that supports both BIOS and UEFI booting when burned to an optical disc using El Torito, or when written to a hard disk (or USB flash drive, or similar) using `[Isohybrid](https://wiki.syslinux.org/wiki/index.php?title=Isohybrid)`.`
-`Due to the modular nature of isolinux, you are able to use lots of addons since all .c32 files are copied and available to you. Take a look at the `[official syslinux site](https://wiki.syslinux.org/wiki/index.php/SYSLINUX) `and the` [archiso git repo](https://gitlab.archlinux.org/archlinux/archiso/-/tree/master/configs/releng/syslinux)`. Using said addons, it is possible to make visually attractive and complex menus. See ` [[2]](https://wiki.syslinux.org/wiki/index.php/Comboot/menu.c32).
+*Tip:*
+*The releng profile by default builds into an ISO that supports both BIOS and UEFI booting when burned to an optical disc using El Torito, or when written to a hard disk (or USB flash drive, or similar) using [Isohybrid](https://wiki.syslinux.org/wiki/index.php?title=Isohybrid).*
+*Due to the modular nature of isolinux, you are able to use lots of addons since all .c32 files are copied and available to you. Take a look at the [official syslinux site](https://wiki.syslinux.org/wiki/index.php/SYSLINUX) and the [archiso git repo](https://gitlab.archlinux.org/archlinux/archiso/-/tree/master/configs/releng/syslinux). Using said addons, it is possible to make visually attractive and complex menus. See [[2]](https://wiki.syslinux.org/wiki/index.php/Comboot/menu.c32).*
 
 * mkarchiso expects that GRUB configuration is in the grub directory, [systemd-boot](https://wiki.archlinux.org/title/Systemd-boot) configuration is in the efiboot directory, and [syslinux](https://wiki.archlinux.org/title/Syslinux) configuration in syslinux and isolinux directories.
 
