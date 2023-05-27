@@ -36,15 +36,22 @@ zsh: `aerOS%`
 
 # Information
 
-## Now before we start customizing we need to talk about some files..
+**Now before we start customizing we need to talk about some files..**
 
-*`packages.x86_64` (in archlive)*
+**`packages.x86_64` (in archlive)**
+
 * This file contains all packages that will be installed in the archiso
-*`pacman.conf` (in archlive)*
+
+**`pacman.conf` (in archlive)**
+
 * The `pacman.conf` contains the pacman config when generating the ISo, so it will not be used inside the system.
-* `pacman.conf` (in `archlive/airootfs/etc`) *
+
+**`pacman.conf` (in `archlive/airootfs/etc`)**
+
 * The `pacman.conf` inside the etc inside the airrootfs folder is the pacman config that will be used inside the system.
-* `.zlogin` (in `archlive/airrootfs/root`) *
+
+**`.zlogin` (in `archlive/airrootfs/root`)**
+
 * This is a script file where you can add commands that will execute at login, *Note: This file is hidden.*
 
 # Simple Customization
@@ -92,7 +99,8 @@ Server = file:///path/to/customrepo
 
 * Similarly, some care is required for special configuration files that reside somewhere down the hierarchy. Missing parts of the directory structure can be simply created with [mkdir(1)](https://man.archlinux.org/man/mkdir.1).
 
-*Tip: To add a file to the install user's home directory, place it in `archlive/airootfs/root/`. To add a file to all other users home directories, place it in `archlive/airootfs/etc/skel/`.*
+> Tip: To add a file to the install user's home directory, place it in `archlive/airootfs/root/`. To add a file to all other users home directories, place it in `archlive/airootfs/etc/skel/`.
+
 *Note: Custom files that conflict with those provided by packages will be overwritten unless a package specifies them as [backup files](https://wiki.archlinux.org/title/Pacman/Pacnew_and_Pacsave#Package_backup_files).*
 *By default, [permissions](https://wiki.archlinux.org/title/Permissions) will be 644 for files and 755 for directories. All of them will be owned by the root user. To set different permissions or ownership for specific files and/or folders, use the file_permissions associative array in profiledef.sh. See [README.profile.rst](https://gitlab.archlinux.org/archlinux/archiso/-/blob/master/docs/README.profile.rst) for details.*
 
@@ -138,7 +146,9 @@ DDF7DB817396A49B2A2723F7403BD972F75D9D76:4:
 
 * First, edit packages.x86_64 to include kernel package names that you want. When mkarchiso runs, it will include all `work_dir/airootfs/boot/vmlinuz-*` and `work_dir/boot/initramfs-*.img` files in the ISO (and additionally in the FAT image used for UEFI booting).
 
-[mkinitcpio](https://wiki.archlinux.org/title/Mkinitcpio) presets by default will build fallback initramfs images. For an ISO, the main initramfs image would not typically include the autodetect hook, thus making an additional fallback image unnecessary. To prevent the creation of an fallback initramfs image, so that it does not take up space or slow down the build process, place a custom preset in `archlive/airootfs/etc/mkinitcpio.d/pkgbase.preset`. For example, for [linux-lts](https://archlinux.org/packages/?name=linux-lts):
+* [mkinitcpio](https://wiki.archlinux.org/title/Mkinitcpio) presets by default will build fallback initramfs images. For an ISO, the main initramfs image would not typically include the autodetect hook, thus making an additional fallback image unnecessary. To prevent the creation of an fallback initramfs image, so that it does not take up space or slow down the build process, place a custom preset in `archlive/airootfs/etc/mkinitcpio.d/pkgbase.preset`.
+
+For example, for [linux-lts](https://archlinux.org/packages/?name=linux-lts):
 
 `archlive/airootfs/etc/mkinitcpio.d/linux-lts.preset`
 ```
@@ -154,9 +164,9 @@ Finally create [boot loader configuration](https://wiki.archlinux.org/title/arch
 ### Boot loader
 Archiso supports [syslinux](https://wiki.archlinux.org/title/Syslinux) for BIOS booting and [GRUB](https://wiki.archlinux.org/title/GRUB) or [systemd-boot](https://wiki.archlinux.org/title/Systemd-boot) for UEFI booting. Refer to the articles of the boot loaders for information on their configuration syntax.
 
-*Tip:*
-*The releng profile by default builds into an ISO that supports both BIOS and UEFI booting when burned to an optical disc using El Torito, or when written to a hard disk (or USB flash drive, or similar) using [Isohybrid](https://wiki.syslinux.org/wiki/index.php?title=Isohybrid).*
-*Due to the modular nature of isolinux, you are able to use lots of addons since all .c32 files are copied and available to you. Take a look at the [official syslinux site](https://wiki.syslinux.org/wiki/index.php/SYSLINUX) and the [archiso git repo](https://gitlab.archlinux.org/archlinux/archiso/-/tree/master/configs/releng/syslinux). Using said addons, it is possible to make visually attractive and complex menus. See [[2]](https://wiki.syslinux.org/wiki/index.php/Comboot/menu.c32).*
+> Tip:
+> The releng profile by default builds into an ISO that supports both BIOS and UEFI booting when burned to an optical disc using El Torito, or when written to a hard disk (or USB flash drive, or similar) using [Isohybrid](https://wiki.syslinux.org/wiki/index.php?title=Isohybrid).
+> Due to the modular nature of isolinux, you are able to use lots of addons since all .c32 files are copied and available to you. Take a look at the [official syslinux site](https://wiki.syslinux.org/wiki/index.php/SYSLINUX) and the [archiso git repo](https://gitlab.archlinux.org/archlinux/archiso/-/tree/master/configs/releng/syslinux). Using said addons, it is possible to make visually attractive and complex menus. See [[2]](https://wiki.syslinux.org/wiki/index.php/Comboot/menu.c32).
 
 * mkarchiso expects that GRUB configuration is in the grub directory, [systemd-boot](https://wiki.archlinux.org/title/Systemd-boot) configuration is in the efiboot directory, and [syslinux](https://wiki.archlinux.org/title/Syslinux) configuration in syslinux and isolinux directories.
 
@@ -169,7 +179,9 @@ Archiso supports [syslinux](https://wiki.archlinux.org/title/Syslinux) for BIOS 
 * For example, to enable `gpm.service`, which contains `WantedBy=multi-user.target`, run:
 
 `% mkdir -p archlive/airootfs/etc/systemd/system/multi-user.target.wants`
+
 `% ln -s /usr/lib/systemd/system/gpm.service archlive/airootfs/etc/systemd/system/multi-user.target.wants/`
+
 The required symlinks can be found out by reading the systemd unit, or if you have the service installed, by [enabling](https://wiki.archlinux.org/title/Enabling) it and observing the `systemctl` output.
 
 ### Login manager
@@ -201,7 +213,7 @@ ExecStart=-/sbin/agetty -o '-p -- \\u' --noclear --autologin root --keep-baud 11
 ### Users and passwords
 To create a [user](https://wiki.archlinux.org/title/User) which will be available in the live environment, you must manually edit `archlive/airootfs/etc/passwd`, `archlive/airootfs/etc/shadow`, `archlive/airootfs/etc/group` and `archlive/airootfs/etc/gshadow`.
 
-`Note: If these files exist, they must contain the root user and group.`
+*Note: If these files exist, they must contain the root user and group.*
 * For example, to add a user archie. Add them to `archlive/airootfs/etc/passwd` following the [passwd(5)](https://man.archlinux.org/man/passwd.5) syntax:
 
 `archlive/airootfs/etc/passwd`
