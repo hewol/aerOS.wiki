@@ -30,7 +30,7 @@ zsh: `aerOS%`
 
 * however, if you are making a custom aerOS then you have to clone files from our iso-profile repo, you can run this command to clone all files:
 
-`% git clone https://github.com/hewol/iso-profile.git`
+`% git clone https://github.com/hewol/aerOS.git`
 
 * after cloning the repo you will see few files and one folder, go to the archlive directory, now we can start customizing!
 
