@@ -273,4 +273,4 @@ so keep trying until it works :).
 
 # Finished
 
-* Now we can get our ISO from the out folder, test the ISO anywhere and if everything is alright, if not then you can create an issue in our iso-profile repo. Anyways this is `the END.` of this wiki! Hope you enjoyed reading it and doing the things!
+* Now we can get our ISO from the out folder, test the ISO anywhere and if everything is alright, if not then you can create an issue in our aerOS repo. Anyways this is `the END.` of this wiki! Hope you enjoyed reading it and doing the things!
