@@ -268,6 +268,9 @@ file_permissions=(
 
 * then it will compile and build the custom ISO. Note it will take `20 - 40 GB` depending what things you added and at least `2 hrs` needed for it to compile and build. After its done a ISO file will be created in the out directory.
 
+**NOTE**: Our package repository is hosted on github pages which might not work all the time
+so keep trying until it works :).
+
 # Finished
 
 * Now we can get our ISO from the out folder, test the ISO anywhere and if everything is alright, if not then you can create an issue in our iso-profile repo. Anyways this is `the END.` of this wiki! Hope you enjoyed reading it and doing the things!
