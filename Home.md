@@ -1,6 +1,6 @@
 # Welcome to the aerOS wiki!
 
-You can help us make aerOS wiki better by emailing us at hewol@proton.me or join our Discord Sever: https://discord.gg/haTmcAtKCP
+You can help us make aerOS wiki better by [emailing us](mailto:hewol@proton.me) or joining our [Discord server](https://discord.gg/haTmcAtKCP).
 
-![aerOS](https://hewol.github.io/assets/img/aeros-pic.png)
+![aerOS](https://hewol.github.io/assets/img/aeros.png)
 
