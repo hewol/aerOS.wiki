@@ -1,1 +1,0 @@
-To build aerOS easily clone aerOS repo and run build.sh as sudo
