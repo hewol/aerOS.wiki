@@ -1,3 +1,5 @@
+### This is a deprecated wiki, Please follow [Build aerOS](https://github.com/hewol/aerOS/wiki/Build-aerOS) wiki instead.
+#
 In this wiki page we are going to show you how to make your own aerOS ISO!
 # Do things before starting
 
